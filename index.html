@@ -287,7 +287,7 @@
   select { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--brand-terra); border-radius: 999px; padding: 10px 36px; text-align: center; text-align-last: center; max-width: 100%; background-color: transparent; background-image: linear-gradient(45deg, transparent 50%, var(--brand-terra) 50%), linear-gradient(135deg, var(--brand-terra) 50%, transparent 50%); background-position: left 18px center, left 13px center; background-size: 5px 5px; background-repeat: no-repeat; }
   select:focus-visible { outline: 2px solid var(--brand-terra); outline-offset: 2px; }
   select option { background: #fbf6ef; color: #2a1d16; }
-  #co select, #gift select { width: 100%; margin-bottom: 8px; }
+  #co select { width: 100%; margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -429,37 +429,37 @@
       <div class="sizes">
         <div class="size">
           <div class="ml" data-ar="30 مل">30 ml</div>
-          <div class="price"><span class="now">399</span><span class="cur" data-ar="ج.م">EGP</span><s class="was">450</s></div>
-          <span class="save" data-ar="وفّر 51">Save 51</span>
+          <div class="price"><span class="now">360</span><span class="cur" data-ar="ج.م">EGP</span><s class="was">450</s></div>
+          <span class="save" data-ar="وفّر 90">Save 90</span>
         </div>
         <div class="size">
           <div class="ml" data-ar="50 مل">50 ml</div>
-          <div class="price"><span class="now">499</span><span class="cur" data-ar="ج.م">EGP</span><s class="was">550</s></div>
-          <span class="save" data-ar="وفّر 51">Save 51</span>
+          <div class="price"><span class="now">450</span><span class="cur" data-ar="ج.م">EGP</span><s class="was">550</s></div>
+          <span class="save" data-ar="وفّر 100">Save 100</span>
         </div>
         <div class="size">
           <div class="ml" data-ar="100 مل">100 ml</div>
-          <div class="price"><span class="now">599</span><span class="cur" data-ar="ج.م">EGP</span><s class="was">700</s></div>
-          <span class="save" data-ar="وفّر 101">Save 101</span>
+          <div class="price"><span class="now">520</span><span class="cur" data-ar="ج.م">EGP</span><s class="was">700</s></div>
+          <span class="save" data-ar="وفّر 180">Save 180</span>
         </div>
       </div>
 
       <div class="offers">
-        <h3 data-ar="اشترِ اثنين واحصل على واحدة">Buy two, get one</h3>
+        <h3 data-ar="خصم على أي زجاجتين بنفس الحجم">Discount on any two bottles of the same size</h3>
         <div class="offer">
-          <span class="what" data-ar="زجاجتان 100 مل">Two 100 ml bottles</span>
-          <span class="extra" data-ar="+ قطعة 30 مل إضافية">+ an extra 30 ml piece</span>
-          <span class="oprice"><b>1199</b> <span class="cur" data-ar="ج.م">EGP</span></span>
+          <span class="what" data-ar="أي زجاجتين 100 مل">Any two 100 ml bottles</span>
+          <span class="extra" data-ar="خصم 100 ج.م">Save 100 EGP</span>
+          <span class="oprice"><b>940</b> <span class="cur" data-ar="ج.م">EGP</span> <s class="was">1040</s></span>
         </div>
         <div class="offer">
-          <span class="what" data-ar="زجاجتان 50 مل">Two 50 ml bottles</span>
-          <span class="extra" data-ar="+ قطعة 30 مل إضافية">+ an extra 30 ml piece</span>
-          <span class="oprice"><b>999</b> <span class="cur" data-ar="ج.م">EGP</span></span>
+          <span class="what" data-ar="أي زجاجتين 50 مل">Any two 50 ml bottles</span>
+          <span class="extra" data-ar="خصم 100 ج.م">Save 100 EGP</span>
+          <span class="oprice"><b>800</b> <span class="cur" data-ar="ج.م">EGP</span> <s class="was">900</s></span>
         </div>
         <div class="offer">
-          <span class="what" data-ar="زجاجتان 30 مل">Two 30 ml bottles</span>
-          <span class="extra" data-ar="+ قطعة 30 مل إضافية">+ an extra 30 ml piece</span>
-          <span class="oprice"><b>799</b> <span class="cur" data-ar="ج.م">EGP</span></span>
+          <span class="what" data-ar="أي زجاجتين 30 مل">Any two 30 ml bottles</span>
+          <span class="extra" data-ar="خصم 150 ج.م">Save 150 EGP</span>
+          <span class="oprice"><b>570</b> <span class="cur" data-ar="ج.م">EGP</span> <s class="was">720</s></span>
         </div>
       </div>
       <div class="order-row">
@@ -501,8 +501,7 @@
   <p class="empty" id="cart-empty" data-ar="السلة فارغة.">Your cart is empty.</p>
   <div id="cart-items"></div>
   <form id="co" novalidate>
-    <p>على كل زجاجتين بنفس الحجم 30 مل هدية · Every 2 of one size earns a 30 ml gift</p>
-    <div id="gift-box" hidden><div id="gift"></div></div>
+    <p>خصم على كل زجاجتين بنفس الحجم · Discount on every 2 of the same size</p>
     <p id="sum"></p>
     <div class="tot"><span data-ar="الإجمالي النهائي">Final total</span><b id="cart-total"></b></div>
     <label for="f-name" data-ar="الاسم">Name</label><input id="f-name" autocomplete="name" required>
@@ -520,9 +519,8 @@
   /* ===== إعدادات يمكن تعديلها ===== */
   var CONFIG = {
     SHIPPING_FEE: 60,
-    PRICES: { 30: 399, 50: 499, 100: 599 },
-    GIFT_ML: 30,
-    MAX_GIFTS: 99,  // هدية على كل زجاجتين بنفس الحجم
+    PRICES: { 30: 360, 50: 450, 100: 520 },
+    PAIR_DISCOUNT: { 30: 150, 50: 100, 100: 100 },  // خصم على كل زجاجتين بنفس الحجم
     WHATSAPP_NUMBER: '201021265210',   // رقم واتساب بالصيغة الدولية بدون + مثل 201XXXXXXXXX
     INSTAGRAM_URL: '',     // رابط إنستغرام الكامل
     SHIPPING: ['Shipping is 60 EGP. Delivery takes 3 to 5 days. Payment: cash or InstaPay.', 'الشحن 60 جنيه. التوصيل من 3 إلى 5 أيام. الدفع: كاش أو إنستاباي.'],    // [English, عربي] نص سياسة الشحن
@@ -808,26 +806,20 @@
   function money(n) { return (lang === 'ar' ? n.toLocaleString('ar-EG') + ' ج.م' : n.toLocaleString('en-US') + ' EGP'); }
   function saveCart() { try { localStorage.setItem('attimo-cart', JSON.stringify(cart)); } catch (e) {} }
   var SHIP_FEE = CONFIG.SHIPPING_FEE;
-  var gifts = [], pending = '';
-  try { gifts = (localStorage.getItem('attimo-gift') || '').split('|'); } catch (e) {}
+  var pending = '';
   function subTotal() { return cart.reduce(function (a, c) { return a + PRICES[c.ml] * c.qty; }, 0); }
-  function giftCount() { return Math.min(CONFIG.MAX_GIFTS, [30, 50, 100].reduce(function (a, m) {
-    return a + Math.floor(cart.reduce(function (q, c) { return q + (+c.ml === m ? c.qty : 0); }, 0) / 2); }, 0)); }
-  function cartTotal() { return subTotal() + (cart.length ? SHIP_FEE : 0); }
+  function discount() { return [30, 50, 100].reduce(function (a, m) {
+    var q = cart.reduce(function (n, c) { return n + (+c.ml === m ? c.qty : 0); }, 0);
+    return a + Math.floor(q / 2) * CONFIG.PAIR_DISCOUNT[m]; }, 0); }
+  function cartTotal() { return subTotal() - discount() + (cart.length ? SHIP_FEE : 0); }
   function resetReview() {
     pending = ''; document.getElementById('co-review').hidden = true;
     document.querySelector('#co [type=submit]').textContent = lang === 'ar' ? 'مراجعة الطلب' : 'Review order';
   }
   function renderOffer() {
-    var ar = lang === 'ar', g = giftCount(), v = g * PRICES[CONFIG.GIFT_ML], cur = ar ? ' ج.م' : ' EGP';
-    document.getElementById('gift-box').hidden = !g;
-    var names = P.concat(W, U).map(function (p) { return p.n; });
-    var sels = '';
-    for (var k = 0; k < g; k++) sels += '<select data-g="' + k + '" aria-label="Gift"><option value="">' + (ar ? 'اختر الهدية ' : 'Choose gift ') + (k + 1) + '</option>' +
-      names.map(function (n) { return '<option' + (n === gifts[k] ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>';
-    document.getElementById('gift').innerHTML = sels;
+    var ar = lang === 'ar', d = discount(), cur = ar ? ' ج.م' : ' EGP';
     document.getElementById('sum').innerHTML = (ar ? 'المنتجات: ' : 'Subtotal: ') + subTotal() + cur +
-      (g ? gifts.slice(0, g).filter(Boolean).map(function (n) { return '<br>🎁 ' + n + ' ' + CONFIG.GIFT_ML + 'ml: 0' + cur; }).join('') : '') +
+      (d ? '<br>' + (ar ? 'الخصم: ' : 'Discount: ') + '-' + d + cur : '') +
       '<br>' + (ar ? 'الشحن: ' : 'Shipping: ') + SHIP_FEE + cur;
     resetReview();
   }
@@ -876,10 +868,6 @@
   document.getElementById('cart-x').addEventListener('click', closeCart);
   shade.addEventListener('click', closeCart);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cartEl.hidden) closeCart(); });
-  document.getElementById('gift').addEventListener('change', function (e) {
-    gifts[+e.target.getAttribute('data-g')] = e.target.value; try { localStorage.setItem('attimo-gift', gifts.join('|')); } catch (x) {}
-    renderOffer();
-  });
   ['f-name', 'f-phone', 'f-addr', 'f-pay'].forEach(function (id) { document.getElementById(id).addEventListener('input', resetReview); });
   document.getElementById('co').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -890,15 +878,11 @@
     if (!nm || !/^\+?[\d\s()-]{7,}$/.test(ph) || !ad) return fail(ar ? 'من فضلك اكتب الاسم ورقم هاتف صحيح والعنوان.' : 'Please enter your name, a valid phone number and your address.');
     if (!num) return fail(ar ? 'رقم واتساب غير مضبوط بعد (CONFIG.WHATSAPP_NUMBER).' : 'WhatsApp number is not set yet (CONFIG.WHATSAPP_NUMBER).');
     err.hidden = true;
-    var g = giftCount(), cur = ar ? 'ج.م' : 'EGP';
-    if (gifts.slice(0, g).filter(Boolean).length < g) return fail(ar ? 'اختر عطر الهدية.' : 'Please choose your gift.');
+    var d = discount();
     if (pending) { window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(pending), '_blank', 'noopener'); return; }
-    var v = g * PRICES[CONFIG.GIFT_ML];
     var lines = cart.map(function (c) { return '- ' + c.n + ' — ' + c.ml + 'ml × ' + c.qty + ' (سعر الوحدة ' + PRICES[c.ml] + ') = ' + PRICES[c.ml] * c.qty + ' جنيه'; });
-    var free = gifts.slice(0, g).map(function (n) { return '- ' + n + ' — ' + CONFIG.GIFT_ML + 'ml (مجاني)'; });
     pending = 'طلب جديد من ATTIMO — AT-' + Date.now().toString(36).toUpperCase().slice(-6) + '\n\nالمنتجات المدفوعة:\n' + lines.join('\n') +
-      (free.length ? '\n\nالهدية:\n' + free.join('\n') : '') +
-      '\n\nقيمة المنتجات: ' + subTotal() + ' جنيه\nالشحن: ' + SHIP_FEE + ' جنيه\nالإجمالي النهائي: ' + cartTotal() + ' جنيه' +
+      '\n\nقيمة المنتجات: ' + subTotal() + ' جنيه' + (d ? '\nالخصم: ' + d + ' جنيه' : '') + '\nالشحن: ' + SHIP_FEE + ' جنيه\nالإجمالي النهائي: ' + cartTotal() + ' جنيه' +
       '\n\nالاسم: ' + nm + '\nالهاتف: ' + ph + '\nالعنوان: ' + ad + '\nالدفع: ' + document.getElementById('f-pay').value;
     var rv = document.getElementById('co-review'); rv.textContent = pending; rv.hidden = false;
     document.querySelector('#co [type=submit]').textContent = ar ? 'تأكيد وفتح واتساب' : 'Confirm on WhatsApp';
